@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mono Motorsport</title>
+<meta name="claude:search" content="Website for a professional karting team racing in the UK and Europe. Visitors browse driver profiles, the race calendar with results, and a trophy cabinet of podiums and titles. Black and white blocky design with a red accent and a race track illustration, like a motorsport team site.">
+<link rel="icon" href="assets/icon.png">
+<meta name="description" content="Mono Motorsport: a team of professional kart drivers racing in the UK and Europe. Driver profiles, latest results and trophy cabinet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Mono: black ground, white type, one race-red accent. Always dark: it is the brand. */
+:root{color-scheme:dark;--bg:#000;--bg2:#0e0e0e;--line:#262626;--ink:#fff;--mute:#a3a3a3;--red:#ff2a1f;--gold:#e8c35a;--silver:#c9ccd1;--bronze:#c98a55}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Chakra Petch",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,9vw,110px) 0;border-top:1px solid var(--line)}
+.lede{color:var(--mute);max-width:62ch;margin:14px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+nav img{height:30px;display:block}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;font-family:"Chakra Petch";font-weight:500;color:var(--mute);white-space:nowrap}
+nav ul a:hover{color:var(--ink)}
+@media(max-width:620px){nav img{height:22px}nav ul a{padding:10px 7px;font-size:14px}}
+</style>
+<nav><div class="wrap">
+<a href="#top" aria-label="Mono Motorsport home"><img src="assets/logo.png" alt="Mono Motorsport"></a>
+<ul><li><a href="#drivers">Drivers</a></li><li><a href="#races">Results</a></li><li><a href="#trophies">Trophies</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;padding:40px 0 56px;overflow:hidden;border:0}
+.hero .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 40%}
+@media(min-width:821px){.hero .hbg{left:auto;right:0;width:74%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9) 0,rgba(0,0,0,.55) 35%,rgba(0,0,0,.05) 70%),linear-gradient(0deg,#000 0,transparent 45%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;width:100%}
+.hero h1{font-size:clamp(36px,6vw,64px)}
+.hero h1 img{display:block;width:min(560px,100%);margin-bottom:22px}
+.hero p{color:#d4d4d4;font-size:18px;max-width:46ch;margin:16px 0 0}
+.hero p.hon{font:600 15px "Chakra Petch";color:#fff;border-left:3px solid var(--red);padding-left:12px;margin-top:20px}
+.next{background:#fff;color:#000;padding:22px 24px}
+.next small{display:block;font-weight:600;color:#555}
+.next b{display:block;font-family:"Chakra Petch";font-size:26px;line-height:1.1;margin:6px 0}
+.next .ig{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 18px;background:#000;color:#fff;text-decoration:none;font:600 15px "Chakra Petch"}
+.next .ig:hover{background:var(--red)}
+.count{display:flex;gap:18px;margin-top:14px;font-family:"Chakra Petch"}
+.count div{font-size:30px;font-weight:700;line-height:1}
+.count span{display:block;font:500 13px Barlow;color:#555;margin-top:4px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero{min-height:auto;padding-top:240px}.hero .hbg{object-position:40% 40%}.hero::after{background:linear-gradient(0deg,#000 0,rgba(0,0,0,.75) 55%,rgba(0,0,0,.35) 100%)}}
+</style>
+<header class="hero" id="top">
+<img class="hbg" src="assets/hero.jpg" alt="">
+<div class="wrap">
+<div>
+<h1><img src="assets/logo.png" alt="Mono Motorsport">Professional karting, UK and Europe.</h1>
+<p>A team of professional kart drivers racing national championships at home and international series across Europe.</p>
+<p class="hon">Kart Race of Champions team runner-up · Buckmore Park 6 Hour Endurance 3rd</p>
+</div>
+<aside class="next" id="next"><small>Next race</small><b>Details coming soon</b><div>Keep an eye on this website and our Instagram for the next race and the full season calendar.</div><a class="ig" href="https://www.instagram.com/mono_motorsport/">Follow @mono_motorsport</a></aside>
+</div>
+</header>
+
+<style>
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:36px}
+.dcard{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.dcard:hover,.dcard:focus-visible{border-color:#fff;transform:translateY(-3px)}
+.dcard .ph{position:relative;aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#161616 0 18px,#111 18px 36px);overflow:hidden}
+.dcard .num{position:absolute;right:-6px;bottom:-24px;font:700 clamp(84px,9vw,130px)/1 "Chakra Petch";color:#fff}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .ph img,.ptop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dcard:hover .ph img{transform:scale(1.04)}
+.dcard .cls{z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;z-index:1;position:absolute;left:14px;top:14px;background:var(--red);font:600 13px Barlow;padding:3px 9px}
+.dcard .tx{padding:16px 18px 18px}
+.dcard h3{font-size:24px}
+.flags{display:inline-flex;gap:6px;vertical-align:middle}
+.fl{display:block;width:30px;height:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.fl svg{display:block;width:100%;height:100%}
+.flags.big{margin-bottom:12px}.flags.big .fl{width:42px;height:28px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.dcard p.np{display:flex;align-items:center;gap:10px;margin-top:8px;min-height:20px}
+.dcard p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.dcard .st{display:flex;gap:18px;margin-top:14px;font:700 22px "Chakra Petch"}
+.dcard .st span{display:block;font:500 12.5px Barlow;color:var(--mute)}
+</style>
+<section id="drivers"><div class="wrap">
+<h2>The drivers</h2>
+<p class="lede">Each driver has their own profile with class, kart setup, season stats, results and trophies. Select a driver to open it.</p>
+
+<div class="dgrid" id="dgrid"></div>
+</div></section>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:none;overflow-y:auto;padding:clamp(0px,3vw,40px)}
+.dlg.open{display:block}
+.prof{max-width:980px;margin:0 auto;background:var(--bg2);border:1px solid var(--line)}
+.ptop{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);background:#fff;color:#000}
+.ptop .ph{position:relative;min-height:340px;background:repeating-linear-gradient(135deg,#e9e9e9 0 18px,#f4f4f4 18px 36px);overflow:hidden}
+.ptop .ph .num{position:absolute;left:18px;bottom:-30px;font:700 200px/1 "Chakra Petch";color:#000}
+.ptop .ph .tag{position:absolute;left:18px;top:16px;font-size:13px;color:#555}
+.ptop .id{padding:28px 28px 26px}
+.ptop h3{font-size:clamp(32px,4.5vw,46px)}
+.ptop dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 0}
+.ptop dt{color:#555}.ptop dd{margin:0;font-weight:600}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:#000;color:#fff;font-size:22px}
+.pbody{padding:28px}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line)}
+.pstats div{padding:14px 16px;border-right:1px solid var(--line);font:700 34px/1 "Chakra Petch"}
+.pstats div:last-child{border:0}
+.pstats span{display:block;font:500 13px Barlow;color:var(--mute);margin-top:6px}
+.pbody h4{font:700 20px "Chakra Petch";margin:28px 0 10px}
+.pbody p{margin:0;color:#ddd;max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);padding:6px 10px;font-size:14px}
+@media(max-width:700px){.ptop{grid-template-columns:1fr}.ptop .ph{min-height:170px}.ptop .ph .num{font-size:150px}.pstats{grid-template-columns:repeat(2,minmax(0,1fr))}.pstats div:nth-child(2){border-right:0}.pstats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.pbody{padding:20px}}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="pname"><div class="prof" id="prof"></div></div>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 22px}
+.seg{border:1px solid var(--line);background:transparent;padding:10px 16px;min-height:44px;font-family:"Chakra Petch";font-weight:500}
+.seg[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.rlist{display:grid;gap:10px}
+.race{display:grid;grid-template-columns:80px minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:18px;align-items:center;background:var(--bg2);border:1px solid var(--line);padding:16px 18px}
+.race.up{border-left:4px solid var(--red)}
+a.race{text-decoration:none;transition:border-color .2s}a.race:hover{border-color:#fff}
+.race .pbig{font:700 34px/1 "Chakra Petch"}.race .pbig.p1{color:var(--gold)}.race .pbig.p2{color:var(--silver)}.race .pbig.p3{color:var(--bronze)}
+.race .go{justify-self:end;font:600 14px "Chakra Petch";color:var(--mute)}
+.race .dt{font:700 26px/1 "Chakra Petch"}.race .dt span{display:block;font:500 13px Barlow;color:var(--mute);margin-top:4px}
+.race h3{font-size:20px}
+.race .m{color:var(--mute);font-size:14.5px}
+.res{display:flex;flex-wrap:wrap;gap:6px}
+.pos{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);padding:4px 8px;font-size:14px}
+.pos b{font-family:"Chakra Petch"}
+.pos.p1 b{color:var(--gold)}.pos.p2 b{color:var(--silver)}.pos.p3 b{color:var(--bronze)}
+.flag{font:600 12px Barlow;border:1px solid #444;padding:1px 5px;margin-right:6px;color:#ccc}
+@media(max-width:820px){.race{grid-template-columns:64px minmax(0,1fr)}.race>.m,.race .go{grid-column:2;justify-self:start}}
+</style>
+<section id="races"><div class="wrap">
+<h2>Latest results</h2>
+<p class="lede">The most recent finishes from Mono drivers, taken from Alpha Timing. Select a result to see the full session on Alpha Race Hub.</p>
+<div class="rlist" id="rlist" style="margin-top:30px"></div>
+<p class="note" style="margin-top:18px">Results via <a href="https://www.alpharacehub.com/">Alpha Race Hub</a>. Keep an eye on our <a href="https://www.instagram.com/mono_motorsport/">Instagram</a> for race-day updates.</p>
+</div></section>
+
+<style>
+.tsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.tsum div{background:var(--bg);padding:20px;font:700 clamp(36px,5vw,56px)/1 "Chakra Petch"}
+.tsum span{display:block;font:500 14px Barlow;color:var(--mute);margin-top:8px}
+.cab{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
+.tro{background:var(--bg2);border:1px solid var(--line);padding:20px 18px 18px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start}
+.tro svg{width:56px;height:64px}
+.tro b{display:block;font:700 17px/1.2 "Chakra Petch"}
+.tro small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.tro.title{background:#fff;color:#000;border-color:#fff}
+.tro.title small{color:#555}
+@media(max-width:600px){.tsum{grid-template-columns:repeat(2,minmax(0,1fr))}.tro.title{grid-column:auto}}
+</style>
+<section id="trophies"><div class="wrap">
+<h2>Trophy cabinet</h2>
+<p class="lede">Championship titles, podiums and highlights from every Mono driver, plus the team’s endurance and team-event results. Filter by driver or team.</p>
+
+<div class="tsum" id="tsum"></div>
+<div class="tools" id="ttools"></div>
+<div class="cab" id="cab"></div>
+</div></section>
+
+<style>
+#contact{background:#fff;color:#000;border:0}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+#contact .mk{width:100%;max-width:440px;filter:invert(1)}
+#contact p{color:#333;max-width:50ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:#000;color:#fff;text-decoration:none;font:600 16px "Chakra Petch"}
+.cta a.alt{background:var(--red)}
+.addr{margin-top:14px;font-size:15px;color:#333}
+@media(max-width:760px){#contact .wrap{grid-template-columns:1fr}#contact .mk{max-width:220px}}
+footer{padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+<section id="contact"><div class="wrap">
+<img class="mk" src="assets/mark.png" alt="">
+<div>
+<h2>Race with us</h2>
+<p>Sponsorship, partnerships, driver enquiries and media requests. Follow the season on Instagram for race-day updates.</p>
+<div class="cta"><a href="mailto:info@monomotorsport.com">Email the team</a><a class="alt" href="https://www.instagram.com/mono_motorsport/">Instagram</a></div>
+<p class="addr">info@monomotorsport.com · @mono_motorsport</p>
+</div>
+</div></section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Mono Motorsport</span><span>monomotorsport.com</span></div></footer>
+
+<script>
+{
+/* ===== EDIT YOUR TEAM DATA HERE =====
+   Driver fields: num (race number), cls (class, e.g. "Senior X30"), nat (list of country codes: GB, IE, PT, LV, IT, SK), home, chassis, engine, since (year joined), bio.
+   Leave a field "" to hide it. */
+const DRIVERS=[
+ {id:"pierce-hartley",name:"Pierce Hartley",num:"",cls:"",nat:["GB","IE"],home:"",chassis:"",engine:"",since:"",bio:""},
+ {id:"henry-gould",name:"Henry Gould",num:"",cls:"",nat:["GB"],home:"",chassis:"",engine:"",since:"",bio:""},
+ {id:"edgar-azevedo",name:"Edgar Azevedo",num:"",cls:"",nat:["PT","LV"],home:"",chassis:"",engine:"",since:"",bio:""},
+ {id:"ollie-brunel-while",name:"Ollie Brunel-While",num:"",cls:"",nat:["GB"],home:"",chassis:"",engine:"",since:"",bio:""},
+ {id:"valentino-alessi",name:"Valentino Alessi",num:"",cls:"",nat:["IT","GB"],home:"",chassis:"",engine:"",since:"",bio:""},
+ {id:"braydon-donoghue",name:"Braydon Donoghue",num:"",cls:"",nat:["GB"],home:"",chassis:"",engine:"",since:"",bio:""},
+ {id:"rob-crawford",name:"Rob Crawford",num:"",cls:"",nat:["GB","SK"],home:"",chassis:"",engine:"",since:"",bio:""},
+ {id:"jacob-endall",name:"Jacob Endall",num:"",cls:"",nat:["GB"],home:"",chassis:"",engine:"",since:"",bio:""}
+];
+/* Latest results from Alpha Race Hub (alpharacehub.com). Newest first is not required: the page sorts by date.
+   d: date, event, session, venue, driver: id, pos: finishing position, url: link to the Alpha session */
+const RESULTS=[
+ {d:"2026-12-13",event:"Buckmore Park Pro Series, Winter Round 2",session:"Race",venue:"Buckmore Park",driver:"pierce-hartley",pos:1,url:"https://www.alpharacehub.com/buckmore/e/430776/s/896202"},
+ {d:"2026-12-13",event:"Buckmore Park Pro Series, Winter Round 2",session:"Race",venue:"Buckmore Park",driver:"ollie-brunel-while",pos:3,url:"https://www.alpharacehub.com/buckmore/e/430776/s/896202"},
+ {d:"2026-12-06",event:"Buckmore Park Junior 13-16 Pro Club Standards, Winter Round 2",session:"Final",venue:"Buckmore Park",driver:"pierce-hartley",pos:3,url:"https://www.alpharacehub.com/buckmore/e/429420/s/892942"},
+ {d:"2026-11-21",event:"Club 100 Cadet/Junior Lightweight South, Round 8",session:"Junior Lightweight A Final",venue:"Silverstone",driver:"ollie-brunel-while",pos:3,url:"https://www.alpharacehub.com/club100/e/426353/s/886375"}
+];
+const RACES=[];
+/* kind: "title" for championships (shown large), otherwise trophy for a race result */
+const TROPHIES=[
+ /* driver: a driver id, or "team". pos: 1, 2, 3 or null for highlights. title:true shows it large. year can be "" */
+ {driver:"team",title:true,pos:2,year:"",result:"Team runner-up",event:"Kart Race of Champions"},
+ {driver:"team",pos:3,year:"",result:"3rd place",event:"Buckmore Park 6 Hour Endurance"},
+ {driver:"pierce-hartley",title:true,pos:1,year:"2025",result:"Champion",event:"Brentwood Senior"},
+ {driver:"pierce-hartley",pos:2,year:"2026",result:"2nd overall",event:"Buckmore Park Junior Pro"},
+ {driver:"pierce-hartley",pos:3,year:"2025/26",result:"3rd overall",event:"Buckmore Park Junior Pro"},
+ {driver:"pierce-hartley",pos:3,year:"2025",result:"3rd overall",event:"Club 100 Rookie"},
+ {driver:"pierce-hartley",pos:3,year:"2024",result:"3rd overall",event:"Brentwood Senior"},
+ {driver:"pierce-hartley",pos:3,year:"2023",result:"3rd overall",event:"Brentwood Cadet Clubman"},
+ {driver:"edgar-azevedo",title:true,pos:1,year:"2025",result:"Champion",event:"Club 100 Rookie"},
+ {driver:"edgar-azevedo",pos:2,year:"2026",result:"2nd overall",event:"BIKC"},
+ {driver:"edgar-azevedo",pos:3,year:"2026",result:"3rd overall",event:"Rotax Racing Club International"},
+ {driver:"edgar-azevedo",pos:3,year:"2026",result:"3rd overall",event:"Club 100 Junior SLW"},
+ {driver:"edgar-azevedo",pos:2,year:"2025",result:"2nd overall",event:"SRK"},
+ {driver:"edgar-azevedo",pos:3,year:"2025",result:"3rd overall",event:"BIKC"},
+ {driver:"ollie-brunel-while",title:true,pos:1,year:"2026",result:"Junior Champion",event:"Kart Race of Champions"},
+ {driver:"ollie-brunel-while",pos:2,year:"2026",result:"Vice champion",event:"Club 100 Junior LW"},
+ {driver:"ollie-brunel-while",pos:null,year:"",result:"Multiple wins and podiums",event:"Club 73"},
+ {driver:"ollie-brunel-while",pos:null,year:"",result:"Multiple podiums",event:"Brentwood and Buckmore Park"},
+ {driver:"valentino-alessi",title:true,pos:1,year:"2024",result:"Champion",event:"Global Karting League"},
+ {driver:"valentino-alessi",pos:null,year:"",result:"World Finalist",event:"FAT Karting"},
+ {driver:"rob-crawford",title:true,pos:1,year:"",result:"Youth Champion",event:"Club 73"},
+ {driver:"rob-crawford",title:true,pos:1,year:"",result:"Champion",event:"Brentwood Allstars"},
+ {driver:"rob-crawford",pos:1,year:"",result:"Driver of the Year",event:"Brentwood"},
+ {driver:"rob-crawford",pos:null,year:"",result:"Multiple podiums",event:"Club 100"},
+ {driver:"henry-gould",title:true,pos:1,year:"2024",result:"Champion",event:"Lakeside"},
+ {driver:"henry-gould",pos:null,year:"",result:"Multiple podiums",event:"Buckmore Park, Brentwood and Lakeside"},
+ {driver:"braydon-donoghue",pos:null,year:"",result:"Multiple race winner",event:"Circuits across the UK"},
+ {driver:"jacob-endall",pos:null,year:"",result:"Multiple podiums",event:"Red Lodge Club 2000"},
+ {driver:"jacob-endall",pos:null,year:"",result:"Top 5 finishes",event:"FAT Karting League"},
+ {driver:"jacob-endall",pos:null,year:"",result:"Top 10 lap records",event:"BIKC"}
+];
+/* ==================================== */
+/* Driver photos: put the file in assets/drivers/ and add the driver id here. pos = which part of the photo stays in frame */
+const PHOTOS={
+ "edgar-azevedo": {
+  "src": "assets/drivers/edgar-azevedo.jpg",
+  "pos": "40% 22%"
+ },
+ "henry-gould": {
+  "src": "assets/drivers/henry-gould.jpg",
+  "pos": "50% 30%"
+ },
+ "ollie-brunel-while": {
+  "src": "assets/drivers/ollie-brunel-while.jpg",
+  "pos": "45% 50%"
+ },
+ "pierce-hartley": {
+  "src": "assets/drivers/pierce-hartley.jpg",
+  "pos": "50% 25%"
+ },
+ "rob-crawford": {
+  "src": "assets/drivers/rob-crawford.jpg",
+  "pos": "40% 45%"
+ },
+ "valentino-alessi": {
+  "src": "assets/drivers/valentino-alessi.jpg",
+  "pos": "50% 30%"
+ },
+ "braydon-donoghue": {
+  "src": "assets/drivers/braydon-donoghue.jpg",
+  "pos": "50% 25%"
+ }
+};
+
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ini=n=>n.split(/[\s-]+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const NATS={GB:"British",IE:"Irish",PT:"Portuguese",LV:"Latvian",IT:"Italian",SK:"Slovak"};
+let fid=0;
+const FLAG={
+ GB:()=>{const i=++fid;return`<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><clipPath id="u${i}"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#u${i})" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>`},
+ IE:()=>`<svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#169b62"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ff883e"/></svg>`,
+ IT:()=>`<svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>`,
+ PT:()=>`<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#f00"/><rect width="12" height="20" fill="#060"/><circle cx="12" cy="10" r="4.6" fill="none" stroke="#ff0" stroke-width="1.6"/><path d="M9.8 7.4h4.4v3.6a2.2 2.2 0 0 1-4.4 0z" fill="#f00" stroke="#fff" stroke-width=".6"/></svg>`,
+ LV:()=>`<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#9e3039"/><rect y="8" width="30" height="4" fill="#fff"/></svg>`,
+ SK:()=>`<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#ee1c25"/><rect width="30" height="13.3" fill="#0b4ea2"/><rect width="30" height="6.7" fill="#fff"/><path d="M7 4.5h7.4v6.6c0 2.6-1.9 4-3.7 4.8-1.8-.8-3.7-2.2-3.7-4.8z" fill="#ee1c25" stroke="#fff" stroke-width=".7"/><path d="M10.4 6v7.6M8.7 8.3h3.4M8.2 10.2h4.4" stroke="#fff" stroke-width=".9"/><path d="M7.4 13.2q1.6-1.4 3.3 0 1.7-1.4 3.3 0v.6q-1.8 1.4-3.3 2-1.5-.6-3.3-2z" fill="#0b4ea2"/></svg>`
+};
+const flags=(list,big)=>`<span class="flags${big?" big":""}" role="img" aria-label="${(list||[]).map(c=>NATS[c]||c).join(" and ")}">${(list||[]).map(c=>FLAG[c]?`<span class="fl" title="${NATS[c]||c}">${FLAG[c]()}</span>`:`<span class="flag">${esc(c)}</span>`).join("")}</span>`;
+const natName=l=>(l||[]).map(c=>NATS[c]||c).join(" / ");
+const byId=Object.fromEntries(DRIVERS.map(d=>[d.id,d]));
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=new Date();today.setHours(0,0,0,0);
+const endOf=r=>{const e=pd(r.d);e.setDate(e.getDate()+r.days-1);return e};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const range=r=>{const s=pd(r.d),e=endOf(r);return r.days>1&&s.getMonth()===e.getMonth()?`${s.getDate()}–${e.getDate()}`:`${s.getDate()}`};
+const ord=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:n%10]||"th");
+const hon=id=>{const t=TROPHIES.filter(x=>x.driver===id);return{titles:t.filter(x=>x.title&&x.pos===1).length,pods:t.filter(x=>x.pos).length,all:t.length}};
+const tsort=(a,b)=>(!!b.title-!!a.title)||((a.pos||9)-(b.pos||9))||String(b.year).localeCompare(String(a.year));
+const statsFor=id=>{const rs=RACES.filter(r=>r.res&&r.res[id]!=null).map(r=>r.res[id]);
+ return{starts:rs.length,wins:rs.filter(p=>p===1).length,pods:rs.filter(p=>p<=3).length,best:rs.length?Math.min(...rs):null}};
+
+/* next race */
+const up=RACES.filter(r=>endOf(r)>=today).sort((a,b)=>pd(a.d)-pd(b.d));
+const nx=up[0];
+
+
+/* drivers */
+$("#dgrid").innerHTML=DRIVERS.map(d=>{const s=hon(d.id);return`<button class="dcard" data-id="${esc(d.id)}" aria-label="Open profile for ${esc(d.name)}">
+<div class="ph">${PHOTOS[d.id]?`<img src="${PHOTOS[d.id].src}" alt="" loading="lazy" style="object-position:${PHOTOS[d.id].pos}">`:`<span class="num">${esc(d.num||ini(d.name))}</span>`}</div>
+<div class="tx"><h3>${esc(d.name)}</h3><p class="np">${d.nat&&d.nat.length?flags(d.nat):""}${d.home?`<span>${esc(d.home)}</span>`:""}</p>
+<div class="st"><div>${s.titles}<span>Titles</span></div><div>${s.pods}<span>Podiums</span></div><div>${s.all}<span>Honours</span></div></div></div></button>`}).join("");
+
+const cup=p=>{if(!p)return`<svg viewBox="0 0 56 64" aria-hidden="true"><rect x="10" y="6" width="3" height="54" fill="#fff"/>${[0,1,2,3].map(r=>[0,1,2,3].map(c=>(r+c)%2?"":`<rect x="${13+c*9}" y="${6+r*7}" width="9" height="7" fill="#fff"/>`).join("")).join("")}<rect x="13" y="6" width="36" height="28" fill="none" stroke="#fff" stroke-width="1.5"/></svg>`;const c=p===1?"var(--gold)":p===2?"var(--silver)":"var(--bronze)";
+ return`<svg viewBox="0 0 56 64" aria-hidden="true"><path d="M14 4h28v14c0 9-6 16-14 16S14 27 14 18Z" fill="${c}"/><path d="M14 9H5c0 9 4 13 10 14M42 9h9c0 9-4 13-10 14" fill="none" stroke="${c}" stroke-width="3"/><rect x="25" y="33" width="6" height="12" fill="${c}"/><rect x="16" y="45" width="24" height="5" fill="${c}"/><rect x="12" y="50" width="32" height="10" fill="${c}"/></svg>`};
+
+const dlg=$("#dlg");let lastFocus=null;
+function openDriver(id,push){const d=byId[id];if(!d)return;const s=statsFor(id);
+ const rs=RESULTS.filter(r=>r.driver===id).sort((a,b)=>pd(b.d)-pd(a.d));
+ const nxt=up.filter(r=>(r.entries||[]).includes(id));
+ const tr=TROPHIES.filter(t=>t.driver===id).sort(tsort);const h=hon(id);
+ $("#prof").innerHTML=`<div class="ptop"><div class="ph">${PHOTOS[id]?`<img src="${PHOTOS[id].src}" alt="${esc(d.name)}" style="object-position:${PHOTOS[id].pos}">`:`<span class="tag">Driver photo</span><span class="num">${esc(d.num||ini(d.name))}</span>`}</div>
+<div class="id">${d.nat&&d.nat.length?flags(d.nat,true):""}<h3 id="pname">${esc(d.name)}</h3>${(()=>{const f=[["Race number",d.num],["Class",d.cls],["Home",d.home],["Chassis",d.chassis],["Engine",d.engine],["With Mono since",d.since]].filter(x=>x[1]);return f.length?`<dl>${f.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:`<p style="color:#555;margin-top:14px">Profile details coming soon.</p>`})()}</div>
+<button class="x" id="xbtn" aria-label="Close profile">×</button></div>
+<div class="pbody"><div class="pstats"><div>${h.titles}<span>Titles</span></div><div>${h.pods}<span>Podium honours</span></div><div>${h.all}<span>Honours</span></div><div>${rs.length}<span>Latest results</span></div></div>
+${d.bio?`<h4>About</h4><p>${esc(d.bio)}</p>`:""}
+${nxt.length?`<h4>Upcoming</h4><div class="chips">${nxt.map(r=>`<span class="chip">${range(r)} ${MON[pd(r.d).getMonth()]} · ${esc(r.name)}</span>`).join("")}</div>`:""}
+${tr.length?`<h4>Achievements</h4><div class="cab" style="margin-top:0">${tr.map(t=>troCard(t,false)).join("")}</div>`:""}
+${rs.length?`<h4>Latest results</h4><div class="rlist">${rs.map(r=>`<a class="pos ${r.pos<=3?"p"+r.pos:""}" href="${esc(r.url)}" target="_blank" rel="noopener" style="justify-content:space-between;padding:10px 12px;text-decoration:none"><span>${esc(r.session)} · ${esc(r.venue)}</span><b>P${esc(r.pos)}</b></a>`).join("")}</div>`:""}
+</div>`;
+ lastFocus=document.activeElement;dlg.classList.add("open");document.body.style.overflow="hidden";$("#xbtn").focus();
+ $("#xbtn").addEventListener("click",closeDriver);
+ if(push&&location.hash!=="#"+id)location.hash=id}
+function closeDriver(){if(!dlg.classList.contains("open"))return;dlg.classList.remove("open");document.body.style.overflow="";
+ if(byId[location.hash.slice(1)])history.replaceState(null,"","#drivers");lastFocus&&lastFocus.focus()}
+$("#dgrid").addEventListener("click",e=>{const b=e.target.closest(".dcard");if(b)openDriver(b.dataset.id,true)});
+dlg.addEventListener("click",e=>{if(e.target===dlg)closeDriver()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDriver()});
+const route=()=>{const h=location.hash.slice(1);if(byId[h])openDriver(h,false);else closeDriver()};
+window.addEventListener("hashchange",route);
+
+/* results */
+const res=[...RESULTS].sort((a,b)=>pd(b.d)-pd(a.d));
+$("#rlist").innerHTML=res.length?res.map(r=>{const dt=pd(r.d);const dn=byId[r.driver]?byId[r.driver].name:r.driver;
+ return`<a class="race" href="${esc(r.url)}" target="_blank" rel="noopener"><div class="pbig ${r.pos<=3?"p"+r.pos:""}">P${esc(r.pos)}</div>
+<div><h3>${esc(dn)}</h3><div class="m">${esc(r.session)}</div></div>
+<div class="m">${esc(r.event)}<br>${esc(r.venue)} · ${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}</div><div class="go">Full result</div></a>`}).join(""):`<p class="lede">Results coming soon.</p>`;
+/* trophies */
+const who=id=>id==="team"?"Mono Motorsport team":(byId[id]?byId[id].name:id);
+const troCard=(t,showWho)=>`<div class="tro ${t.title?"title":""}">${cup(t.pos)}<div><b>${esc(t.result)}</b><small>${esc(t.event)}</small><small>${[t.year,showWho?who(t.driver):""].filter(Boolean).map(esc).join(" · ")}</small></div></div>`;
+$("#tsum").innerHTML=[[TROPHIES.filter(t=>t.title&&t.pos===1).length,"Championship titles"],[TROPHIES.filter(t=>t.pos).length,"Podium honours"],[TROPHIES.filter(t=>t.driver==="team").length,"Team honours"],[DRIVERS.length,"Drivers"]]
+ .map(([n,l])=>`<div>${n}<span>${l}</span></div>`).join("");
+let tf="all";
+function drawCab(){$("#ttools").innerHTML=[["all","All"],["team","Team"],...DRIVERS.map(d=>[d.id,d.name])].map(([v,l])=>`<button class="seg" data-v="${esc(v)}" aria-pressed="${tf===v}">${esc(l)}</button>`).join("");
+ const list=TROPHIES.filter(t=>tf==="all"||t.driver===tf).sort(tsort);
+ $("#cab").innerHTML=list.map(t=>troCard(t,true)).join("")||`<p class="lede">The cabinet is being filled.</p>`}
+$("#ttools").addEventListener("click",e=>{const b=e.target.closest(".seg");if(!b)return;tf=b.dataset.v;drawCab()});
+drawCab();
+
+$("#yr").textContent=today.getFullYear();
+route();
+}
+</script>
+</body>
+</html>
